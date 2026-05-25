@@ -1,0 +1,66 @@
+name: Teen Discord QOTD
+
+on:
+  schedule:
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+jobs:
+  post-qotd:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Post Teen QOTD
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.TEEN_DISCORD_WEBHOOK_URL }}
+        run: |
+          DATE=$(TZ="America/New_York" date +"%B %-d, %Y")
+
+          QUESTIONS=(
+            "What name or nickname makes you happiest to hear?"
+            "What outfit makes you feel the most confident?"
+            "What is your favorite comfort game or show?"
+            "What song feels like your life right now?"
+            "What gives you gender euphoria?"
+            "What is your favorite thing about your personality?"
+            "What aesthetic best matches your vibe?"
+            "What helps you feel safe and accepted?"
+            "What fictional character do you relate to most?"
+            "What is your dream hair color or style?"
+            "What is your favorite thing about your friends?"
+            "What is something that always cheers you up?"
+            "What emoji describes your mood today?"
+            "What is your favorite hobby right now?"
+            "What is your favorite late-night snack?"
+            "What makes you feel understood?"
+            "What is your dream room setup?"
+            "What game have you been obsessed with lately?"
+            "What is your favorite music artist right now?"
+            "What is your favorite thing about being yourself?"
+            "What is your favorite social media app?"
+            "What style do you wish you could wear every day?"
+            "What is your biggest dream for the future?"
+            "What helps you calm down when stressed?"
+            "What is your favorite season and why?"
+            "What makes a friendship feel genuine?"
+            "What is your comfort food?"
+            "What is your favorite animated movie or show?"
+            "What is your dream vacation?"
+            "What fictional world would you live in?"
+            "What makes you feel the most confident?"
+            "What is your favorite thing to do online?"
+            "What color best represents you?"
+            "What is your dream career?"
+            "What is your favorite thing about your community?"
+            "What is something you are proud of lately?"
+            "What app do you use the most?"
+            "What is your favorite cozy activity?"
+            "What makes someone a good friend?"
+            "What is your favorite meme format lately?"
+          )
+
+          QUESTION=${QUESTIONS[$RANDOM % ${#QUESTIONS[@]}]}
+
+          curl -X POST "$DISCORD_WEBHOOK_URL" \
+          -H "Content-Type: application/json" \
+          -d "{\"content\":\"<@&PASTE_TEEN_ROLE_ID_HERE> 🌟 Teen QOTD ($DATE)\n\n$QUESTION\"}"
