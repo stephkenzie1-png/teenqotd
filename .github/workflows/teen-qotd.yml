@@ -2,7 +2,7 @@ name: Youth Discord QOTD
 
 on:
   schedule:
-    - cron: '15 12 * * *'
+    - cron: '15 11 * * *'
   workflow_dispatch:
 
 jobs:
